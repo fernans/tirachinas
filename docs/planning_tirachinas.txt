@@ -1,0 +1,52 @@
+TIRACHINAS
+=========
+
+tirachinas: app android
+0 - config : ip server
+1 - pantalla espera
+2 - escribir mensaje
+3 - enviar a server (enviando...)
+4 - esperar aceptacion -> 5 o 6
+5 - mensaje NO ACEPTADO -> 2
+6 - ACEPTADO
+7 - Apunta y dispara
+8 - Disparado -> 1
+
+servidor:
+- analizar imagen (ultima pos clic blob mouse)
+- acepta conexiones (multiples?id)
+- recibe texto.id:
+      almacena en bb.dd para revision (frase+id) ESPERA
+- comprueba estado de pendientes:
+      leer de bb.dd. ver si ha cambiado de estado
+      - si en espera, ignorar (seguir esperando)
+      - si ACEPTAR, enviar respuesta OK (pasar a estado VISTA)
+      - si ANULAR, enviar repuesta BAD (pasar a estado ANULADA)
+- enviar respuesta al id.
+- recibe disparo.id:
+      obtener ultima frase [id,VISTA]
+      dibuja splash
+      en ultima posicion conocida (blob mouse)
+      enviar frase a Tweeter      
+
+bb.dd.:
+(id), timestamp, terminal.id, frase, estado
+estado=ESPERA, ACEPTAR, VISTA, ANULAR, ANULADA, ELIMINADA
+
+serv.web:
+interfaz de comunicación con bb.dd.
+- guardar frase en ESPERA
+- revisar frases: ACEPTAR, ANULAR
+- mostrar pendientes: ACEPTAR
+- mostrar todas: VISTA, ANULADA, ELIMINADA
+- cambiar estado.
+
+------------------------------------------------------------------------------------------------------
+
+tirachinas: 3d
+serv.web: 2d
+servidor: 3d
+  (1d: conex.bd + 1d: dibujar + 1d: tweeter)
+
+TOTAL: 8d (1 sem y media) (del 27sept al 8 oct.)
+

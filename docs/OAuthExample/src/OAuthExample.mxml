@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Application xmlns:mx="http://www.adobe.com/2006/mxml" 
+                layout="vertical"
+                horizontalAlign="right"
+                width="400" 
+                height="400"
+                applicationComplete="init()">
+    
+    <!-- LAYOUT -->
+        
+    <mx:Button label="Authorize App" width="150" click="callAuthorization()" />
+    <mx:HBox>
+        <mx:TextInput id="pinCode" />
+        <mx:Button label="Submit Pincode" width="150" click="submitPin()" />
+    </mx:HBox>
+    <mx:Button label="Update Status" width="150" click="sendTweet()"/>
+    
+    
+    
+    <mx:Script>
+        <![CDATA[
+            
+            //
+            // IMPORTS
+            //
+            
+            import com.swfjunkie.tweetr.Tweetr;
+            import com.swfjunkie.tweetr.events.TweetEvent;
+            import com.swfjunkie.tweetr.oauth.OAuth;
+            import com.swfjunkie.tweetr.oauth.events.OAuthEvent;
+            
+            //
+            // VARIABLES
+            //
+            
+            private var tweetr:Tweetr;
+            private var oauth:OAuth;
+            private var serviceHost:String = "http://tweetr.swfjunkie.com/proxy";
+
+            
+            
+            //
+            // INITIALIZATION
+            //
+            
+            private function init():void
+            {
+                tweetr = new Tweetr();
+                tweetr.addEventListener(TweetEvent.COMPLETE, handleTweetEvent);
+                tweetr.addEventListener(TweetEvent.FAILED, handleTweetEvent);
+                
+                oauth = new OAuth();
+                oauth.addEventListener(OAuthEvent.COMPLETE, handleOAuthEvent);
+                oauth.addEventListener(OAuthEvent.ERROR, handleOAuthEvent);
+                
+                tweetr.serviceHost = serviceHost;
+                oauth.serviceHost = serviceHost;
+                
+                oauth.consumerKey = "XXX-XXX-XXX";  // api-key
+                oauth.consumerSecret = "XXX-XXX-XXX";  // api-key
+            }
+            
+            
+            //
+            // METHODS
+            //
+            
+            private function callAuthorization():void
+            {
+                oauth.getAuthorizationRequest();
+            }
+            
+            private function submitPin():void
+            {
+                oauth.requestAccessToken(pinCode.text);
+            }
+            
+            private function sendTweet():void
+            {
+                tweetr.updateStatus("Hello from my OAuthExample App");
+            }
+            
+            
+            
+            //
+            // EVENT HANDLERS
+            //
+            
+            private function handleTweetEvent(event:TweetEvent):void
+            {
+                switch (event.type)
+                {
+                    case TweetEvent.COMPLETE:
+                    {
+                        trace("update should be made");
+                        break;
+                    }
+                    case TweetEvent.FAILED:
+                    {
+                        trace("something went terribly wrong..");
+                        break;
+                    }
+                }
+            }
+            
+            
+            private function handleOAuthEvent(event:OAuthEvent):void
+            {
+                switch (event.type)
+                {
+                    case OAuthEvent.COMPLETE:
+                    {
+                        if (event.url)
+                        {
+                            navigateToURL(new URLRequest(event.url));
+                        }
+                        else
+                        {
+                            tweetr.oAuth = oauth;
+                            trace("tweetr received oauth instance..");
+                        }
+                        break;
+                    }
+                    case OAuthEvent.ERROR:
+                    {
+                        break;
+                    }
+                }
+            }
+            
+        ]]>
+    </mx:Script>
+    
+</mx:Application>
