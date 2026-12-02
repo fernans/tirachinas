@@ -1,0 +1,42 @@
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.swp
+*~
+
+# IDE local settings (Flash Builder / Eclipse / VS Code / Visual Studio)
+.settings/
+*.fdb
+.idea/
+.vs/
+*.suo
+*.user
+
+# Flex / Flash Builder build output (intermediate artifacts only)
+bin-debug/
+bin/
+docs/OAuthExample/bin-debug/
+
+# Credentials / secrets (never commit)
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+.git-credentials
+
+# Node tooling (in case it is added later)
+node_modules/
+
+# Reference copies / backups of other projects
+Copia de */
+Backup_old/
+
+# Redundant example archive: it duplicates docs/OAuthExample/ and still
+# embeds unmasked example OAuth credentials, so it is excluded from publication.
+docs/oauthexampleproject.zip
